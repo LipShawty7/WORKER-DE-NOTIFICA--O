@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+
+  worker-notification:
+    build: .
+    environment:
+      - QUEUE=notification
+      - POLLING_INTERVAL=3000
+      - API_URL=http://api:8080        # URL base da sua API de tarefas
+
+      # Firebase FCM (obrigatório para tarefas do tipo "fcm")
+      - FCM_SERVER_KEY=sua_chave_servidor_firebase
+      - FCM_PROJECT_ID=seu_project_id_firebase
+
+    deploy:
+      replicas: 2
+    restart: unless-stopped
+
+  # ─── Descomente e configure sua API abaixo se ela rodar neste compose ─────
+  # api:
+  #   image: sua-api-image
+  #   ports:
+  #     - "8080:8080"
